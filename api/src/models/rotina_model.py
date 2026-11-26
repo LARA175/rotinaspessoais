@@ -3,13 +3,16 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, String, DateTime, ForeignKey, Text
 from sqlalchemy.orm import relationship
 from ..config.database import Base
-import html
 
 def sanitizar(texto: str) -> str:
-    """Escapa caracteres HTML e remove espaços das pontas para evitar injeção."""
+    """Remove espaços das pontas do texto.
+
+    A escape de HTML é responsabilidade da camada de apresentação (React já
+    escapa ao renderizar), então não devemos gravar entidades HTML no banco.
+    """
     if not texto:
         return ""
-    return html.escape(str(texto).strip())
+    return str(texto).strip()
 
 class Categoria(Base):
     """Representa uma categoria de rotinas (ex.: Estudantil, Trabalho)."""

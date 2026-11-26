@@ -1,7 +1,10 @@
 """Esquemas Pydantic (entrada/saída) usados para validação das rotas da API."""
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 from datetime import datetime
-from typing import Optional
+from typing import Optional, Literal
+
+# Valores aceitos para o campo de recorrência
+Recorrencia = Literal["unico", "diario", "semanal", "mensal"]
 
 class CategoriaCreate(BaseModel):
     """Dados aceitos ao criar ou atualizar uma categoria."""
@@ -11,14 +14,13 @@ class CategoriaCreate(BaseModel):
 
 class CategoriaResponse(BaseModel):
     """Representação de uma categoria retornada pela API."""
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     nome: str
     cor: str
     icone: str
     data_criacao: datetime
-
-    class Config:
-        from_attributes = True
 
 class EventoCreate(BaseModel):
     """Dados aceitos ao criar um evento/rotina."""
@@ -29,25 +31,34 @@ class EventoCreate(BaseModel):
     data_fim: Optional[datetime] = None
     convidados: Optional[str] = None
     cor_personalizada: Optional[str] = None
-    lembrete_minutos: Optional[int] = Field(default=0)
+    lembrete_minutos: Optional[int] = Field(default=0, ge=0)
     alarme_sonoro: Optional[str] = None
-    recorrencia: Optional[str] = Field(default="unico")
+    recorrencia: Optional[Recorrencia] = Field(default="unico")
+
+    @model_validator(mode="after")
+    def validar_intervalo(self):
+        """Garante que a data de fim não é anterior à data de início."""
+        if self.data_fim and self.data_fim < self.data_inicio:
+            raise ValueError("data_fim deve ser posterior ou igual a data_inicio")
+        return self
 
 class EventoUpdate(BaseModel):
     """Dados aceitos ao atualizar um evento (todos opcionais)."""
-    titulo: Optional[str] = None
-    descricao: Optional[str] = None
+    titulo: Optional[str] = Field(default=None, max_length=200)
+    descricao: Optional[str] = Field(default=None, max_length=1000)
     categoria_id: Optional[int] = None
     data_inicio: Optional[datetime] = None
     data_fim: Optional[datetime] = None
     convidados: Optional[str] = None
     cor_personalizada: Optional[str] = None
-    lembrete_minutos: Optional[int] = None
+    lembrete_minutos: Optional[int] = Field(default=None, ge=0)
     alarme_sonoro: Optional[str] = None
-    recorrencia: Optional[str] = None
+    recorrencia: Optional[Recorrencia] = None
 
 class EventoResponse(BaseModel):
     """Representação de um evento retornada pela API."""
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     titulo: str
     descricao: Optional[str]
@@ -62,6 +73,3 @@ class EventoResponse(BaseModel):
     alarme_sonoro: Optional[str]
     recorrencia: str
     data_criacao: datetime
-
-    class Config:
-        from_attributes = True

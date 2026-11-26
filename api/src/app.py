@@ -20,17 +20,27 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Configuração de CORS com base na origem permitida (ORIGEM_PERMITIDA)
-origem_permitida = os.getenv("ORIGEM_PERMITIDA", "*")
-origens = [origem_permitida] if origem_permitida != "*" else ["*"]
+# Configuração de CORS com base na origem permitida (ORIGEM_PERMITIDA).
+# Quando a origem é "*", não podemos usar credenciais (os navegadores rejeitam
+# a combinação allow_origins=["*"] + allow_credentials=True).
+origem_permitida = os.getenv("ORIGEM_PERMITIDA", "*").strip()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origens,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+if origem_permitida == "*":
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+else:
+    origens = [o.strip() for o in origem_permitida.split(",") if o.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origens,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 # Registra as rotas de rotinas sob o prefixo /api
 app.include_router(rotina_router, prefix="/api")

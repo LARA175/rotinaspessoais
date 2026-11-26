@@ -4,8 +4,8 @@ from sqlalchemy.orm import Session
 from datetime import datetime
 from typing import Optional
 from ..config.database import obter_sessao, engine, Base
-from ..models.rotina_model import Categoria, Evento
-from ..controllers.rotina_controller import CategoriaController, EventoController
+from ..config.seed import semear_categorias
+from ..controllers.rotina_controller import CategoriaController, EventoController, evento_para_dict
 from ..views.rotina_views import (
     CategoriaCreate, CategoriaResponse, EventoCreate, EventoUpdate, EventoResponse
 )
@@ -14,20 +14,13 @@ router = APIRouter()
 
 @router.on_event("startup")
 def criar_tabelas():
-    """Cria as tabelas e insere as categorias padrão ao iniciar a aplicação."""
+    """Cria as tabelas e semeia as categorias padrão ao iniciar a aplicação."""
     Base.metadata.create_all(bind=engine)
     db = next(obter_sessao())
-    categorias_padrao = [
-        {"nome": "Estudantil", "cor": "#3b82f6", "icone": "graduation-cap"},
-        {"nome": "Serviços Domésticos", "cor": "#ec4899", "icone": "home"},
-        {"nome": "Trabalho", "cor": "#10b981", "icone": "briefcase"},
-    ]
-    for cat in categorias_padrao:
-        if not db.query(Categoria).filter(Categoria.nome == cat["nome"]).first():
-            nova = Categoria(nome=cat["nome"], cor=cat["cor"], icone=cat["icone"])
-            db.add(nova)
-    db.commit()
-    db.close()
+    try:
+        semear_categorias(db)
+    finally:
+        db.close()
 
 
 @router.get("/categorias", response_model=list[CategoriaResponse])
@@ -68,29 +61,11 @@ def listar_eventos(
     inicio_dt = None
     fim_dt = None
     if data_inicio:
-        inicio_dt = datetime.fromisoformat(data_inicio)
+        inicio_dt = datetime.fromisoformat(data_inicio.replace("Z", "+00:00"))
     if data_fim:
-        fim_dt = datetime.fromisoformat(data_fim)
+        fim_dt = datetime.fromisoformat(data_fim.replace("Z", "+00:00"))
     resultados = EventoController.listar(db, inicio_dt, fim_dt)
-    eventos = []
-    for evento, categoria in resultados:
-        eventos.append({
-            "id": evento.id,
-            "titulo": evento.titulo,
-            "descricao": evento.descricao,
-            "categoria_id": evento.categoria_id,
-            "categoria_nome": categoria.nome,
-            "categoria_cor": categoria.cor,
-            "data_inicio": evento.data_inicio,
-            "data_fim": evento.data_fim,
-            "convidados": evento.convidados,
-            "cor_personalizada": evento.cor_personalizada,
-            "lembrete_minutos": evento.lembrete_minutos,
-            "alarme_sonoro": evento.alarme_sonoro,
-            "recorrencia": evento.recorrencia,
-            "data_criacao": evento.data_criacao,
-        })
-    return eventos
+    return [evento_para_dict(evento, categoria) for evento, categoria in resultados]
 
 @router.post("/eventos", response_model=EventoResponse, status_code=status.HTTP_201_CREATED)
 def criar_evento(dados: EventoCreate, db: Session = Depends(obter_sessao)):

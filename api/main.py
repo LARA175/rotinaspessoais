@@ -9,26 +9,20 @@ sys.path.insert(0, str(caminho_api))
 from dotenv import load_dotenv
 load_dotenv(dotenv_path=caminho_api / '.env')
 
-from src.config.database import engine, Base
-from src.models.rotina_model import Categoria, Evento
+from src.config.database import engine, Base, SessionLocal
+from src.config.seed import semear_categorias
+from src.models.rotina_model import Categoria, Evento  # noqa: F401 (registra os modelos)
 
 if __name__ == "__main__":
     # Cria todas as tabelas definidas nos modelos (caso ainda não existam)
     Base.metadata.create_all(bind=engine)
 
-    from src.config.database import SessionLocal
+    # Insere as categorias padrão na primeira execução
     db = SessionLocal()
-    # Categorias padrão inseridas na primeira execução
-    categorias_padrao = [
-        {"nome": "Estudos", "cor": "#5f7f52", "icone": "livro"},
-        {"nome": "Serviços Domésticos", "cor": "#b08945", "icone": "casa"},
-        {"nome": "Trabalho", "cor": "#47633c", "icone": "maleta"},
-    ]
-    for cat in categorias_padrao:
-        if not db.query(Categoria).filter(Categoria.nome == cat["nome"]).first():
-            db.add(Categoria(nome=cat["nome"], cor=cat["cor"], icone=cat["icone"]))
-    db.commit()
-    db.close()
+    try:
+        semear_categorias(db)
+    finally:
+        db.close()
 
     import uvicorn
     # Lê a porta a partir da variável de ambiente PORTA

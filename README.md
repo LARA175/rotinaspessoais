@@ -255,7 +255,7 @@ O projeto utiliza um arquivo `.env` para armazenar todas as variáveis de ambien
 ```bash
 # Para CHAVE_SECRETA e CHAVE_CIFRAGEM_BANCO
 python -c "from secrets import token_hex; print(token_hex(32))"
-```
+  ```
 
 ### Arquivo `.gitignore`
 

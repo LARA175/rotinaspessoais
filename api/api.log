@@ -1,0 +1,172 @@
+INFO:     Will watch for changes in these directories: ['/home/ifmt-aluno/Documentos/rotinaspessoais/api']
+INFO:     Uvicorn running on http://0.0.0.0:5173 (Press CTRL+C to quit)
+INFO:     Started reloader process [4579] using StatReload
+Servidor Python (FastAPI + Uvicorn) rodando na porta 5173
+INFO:     Started server process [4581]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:48702 - "GET /api/eventos?data_inicio=2026-10-20T18:10:08.406Z&data_fim=2026-10-21T18:10:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48674 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48690 - "GET /api/eventos?data_inicio=2026-10-20T18:10:08.403Z&data_fim=2026-10-21T18:10:08.403Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48678 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48712 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48728 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48732 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48738 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37934 - "GET /api/eventos?data_inicio=2026-10-20T18:11:08.406Z&data_fim=2026-10-21T18:11:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37944 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36618 - "GET /api/eventos?data_inicio=2026-10-18T03:00:00.000Z&data_fim=2026-10-25T03:00:00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36628 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36638 - "GET /api/eventos?data_inicio=2026-10-18T03:00:00.000Z&data_fim=2026-10-25T03:00:00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36650 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36662 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36678 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36694 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36708 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36716 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36730 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36740 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36746 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41042 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41048 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41074 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41058 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41096 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41082 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42888 - "GET /api/eventos?data_inicio=2026-10-20T18:12:08.406Z&data_fim=2026-10-21T18:12:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42900 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54428 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54432 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54446 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54454 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54466 - "GET /api/eventos?data_inicio=2026-10-18T03:00:00.000Z&data_fim=2026-10-25T03:00:00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54468 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54476 - "GET /api/eventos?data_inicio=2026-10-18T03:00:00.000Z&data_fim=2026-10-25T03:00:00.000Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54486 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54502 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54506 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54510 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54514 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35112 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35106 - "GET /api/eventos?data_inicio=2026-10-20T18:13:08.406Z&data_fim=2026-10-21T18:13:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55532 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55518 - "GET /api/eventos?data_inicio=2026-10-20T18:14:08.406Z&data_fim=2026-10-21T18:14:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56120 - "GET /api/eventos?data_inicio=2026-10-20T18:15:08.406Z&data_fim=2026-10-21T18:15:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56136 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38404 - "GET /api/eventos?data_inicio=2026-10-20T18:16:08.406Z&data_fim=2026-10-21T18:16:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38408 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34596 - "GET /api/eventos?data_inicio=2026-10-20T18:17:08.406Z&data_fim=2026-10-21T18:17:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34610 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46396 - "GET /api/eventos?data_inicio=2026-10-20T18:18:08.406Z&data_fim=2026-10-21T18:18:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46412 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41776 - "GET /api/saude HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41792 - "POST /api/categorias HTTP/1.1" 201 Created
+INFO:     127.0.0.1:41804 - "GET /api/categorias HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/models/rotina_model.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [4581]
+INFO:     Started server process [6962]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:48986 - "GET /api/eventos?data_inicio=2026-10-20T18:19:08.406Z&data_fim=2026-10-21T18:19:08.406Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48996 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33676 - "GET /api/eventos?data_inicio=2026-10-20T18:19:28.473Z&data_fim=2026-10-21T18:19:28.473Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33680 - "GET /api/categorias HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/views/rotina_views.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [6962]
+INFO:     Started server process [7265]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/app.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7265]
+INFO:     Started server process [7332]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:47764 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47752 - "GET /api/eventos?data_inicio=2026-10-20T18:20:28.474Z&data_fim=2026-10-21T18:20:28.474Z HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/controllers/rotina_controller.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7332]
+INFO:     Started server process [7453]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/rotas/rotina_rotas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7453]
+INFO:     Started server process [7473]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/rotas/rotina_rotas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7473]
+INFO:     Started server process [7513]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:48820 - "GET /api/eventos?data_inicio=2026-10-20T03:00:00.000Z&data_fim=2026-10-21T02:59:59.999Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48822 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39826 - "POST /api/categorias HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39830 - "POST /api/eventos HTTP/1.1" 201 Created
+INFO:     127.0.0.1:39846 - "POST /api/eventos HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:39854 - "POST /api/eventos HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:39856 - "GET /api/eventos?data_inicio=2026-10-20T00:00:00&data_fim=2026-10-21T00:00:00 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57622 - "DELETE /api/eventos/5 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:57630 - "DELETE /api/categorias/8 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:57638 - "DELETE /api/categorias/7 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:57646 - "GET /api/eventos?data_inicio=2026-10-20T18:21:28.474Z&data_fim=2026-10-21T18:21:28.474Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57658 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55220 - "GET /api/saude HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57500 - "GET /api/eventos?data_inicio=2026-10-20T18:22:28.474Z&data_fim=2026-10-21T18:22:28.474Z HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57510 - "GET /api/categorias HTTP/1.1" 200 OK
+WARNING:  StatReload detected changes in 'src/rotas/rotina_rotas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [7513]
+INFO:     Started server process [8130]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/rotas/rotina_rotas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8130]
+INFO:     Started server process [8171]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'src/rotas/rotina_rotas.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8171]
+INFO:     Started server process [8247]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  StatReload detected changes in 'main.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8247]
+INFO:     Started server process [8315]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:60208 - "GET /api/categorias HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60212 - "GET /api/eventos HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [8315]
+INFO:     Stopping reloader process [4579]

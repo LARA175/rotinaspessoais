@@ -1,8 +1,27 @@
 """Controladores (regras de negócio) para as entidades Categoria e Evento."""
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
-from sqlalchemy import func
 from ..models.rotina_model import Categoria, Evento, sanitizar
+
+
+def evento_para_dict(evento: Evento, categoria: Categoria) -> dict:
+    """Serializa um Evento (com sua Categoria) no formato consumido pela API."""
+    return {
+        "id": evento.id,
+        "titulo": evento.titulo,
+        "descricao": evento.descricao,
+        "categoria_id": evento.categoria_id,
+        "categoria_nome": categoria.nome,
+        "categoria_cor": categoria.cor,
+        "data_inicio": evento.data_inicio,
+        "data_fim": evento.data_fim,
+        "convidados": evento.convidados,
+        "cor_personalizada": evento.cor_personalizada,
+        "lembrete_minutos": evento.lembrete_minutos,
+        "alarme_sonoro": evento.alarme_sonoro,
+        "recorrencia": evento.recorrencia,
+        "data_criacao": evento.data_criacao,
+    }
 
 
 class CategoriaController:
@@ -74,12 +93,13 @@ class EventoController:
         return evento
 
     @staticmethod
+    def _consulta_com_categoria(db: Session):
+        """Consulta base de eventos já fazendo join com a categoria."""
+        return db.query(Evento, Categoria).join(Categoria, Evento.categoria_id == Categoria.id)
+
+    @staticmethod
     def listar(db: Session, data_inicio: datetime = None, data_fim: datetime = None):
-        query = (
-            db.query(Evento, Categoria)
-            .join(Categoria, Evento.categoria_id == Categoria.id)
-            .filter(Evento.categoria_id == Categoria.id)
-        )
+        query = EventoController._consulta_com_categoria(db)
         if data_inicio:
             query = query.filter(Evento.data_inicio >= data_inicio)
         if data_fim:
@@ -91,60 +111,24 @@ class EventoController:
         inicio = data.replace(hour=0, minute=0, second=0, microsecond=0)
         fim = inicio + timedelta(days=1)
         resultados = (
-            db.query(Evento, Categoria)
-            .join(Categoria, Evento.categoria_id == Categoria.id)
+            EventoController._consulta_com_categoria(db)
             .filter(Evento.data_inicio >= inicio, Evento.data_inicio < fim)
             .order_by(Evento.data_inicio)
             .all()
         )
-        eventos = []
-        for evento, categoria in resultados:
-            evento_dict = {
-                "id": evento.id,
-                "titulo": evento.titulo,
-                "descricao": evento.descricao,
-                "categoria_id": evento.categoria_id,
-                "categoria_nome": categoria.nome,
-                "categoria_cor": categoria.cor,
-                "data_inicio": evento.data_inicio,
-                "data_fim": evento.data_fim,
-                "convidados": evento.convidados,
-                "cor_personalizada": evento.cor_personalizada,
-                "lembrete_minutos": evento.lembrete_minutos,
-                "alarme_sonoro": evento.alarme_sonoro,
-                "recorrencia": evento.recorrencia,
-                "data_criacao": evento.data_criacao,
-            }
-            eventos.append(evento_dict)
-        return eventos
+        return [evento_para_dict(evento, categoria) for evento, categoria in resultados]
 
     @staticmethod
     def buscar_por_id(db: Session, evento_id: int):
         resultado = (
-            db.query(Evento, Categoria)
-            .join(Categoria, Evento.categoria_id == Categoria.id)
+            EventoController._consulta_com_categoria(db)
             .filter(Evento.id == evento_id)
             .first()
         )
         if not resultado:
             return None
         evento, categoria = resultado
-        return {
-            "id": evento.id,
-            "titulo": evento.titulo,
-            "descricao": evento.descricao,
-            "categoria_id": evento.categoria_id,
-            "categoria_nome": categoria.nome,
-            "categoria_cor": categoria.cor,
-            "data_inicio": evento.data_inicio,
-            "data_fim": evento.data_fim,
-            "convidados": evento.convidados,
-            "cor_personalizada": evento.cor_personalizada,
-            "lembrete_minutos": evento.lembrete_minutos,
-            "alarme_sonoro": evento.alarme_sonoro,
-            "recorrencia": evento.recorrencia,
-            "data_criacao": evento.data_criacao,
-        }
+        return evento_para_dict(evento, categoria)
 
     @staticmethod
     def atualizar(db: Session, evento_id: int, dados: dict):
@@ -152,13 +136,14 @@ class EventoController:
         if not evento:
             return None
         for chave, valor in dados.items():
-            if valor is not None:
-                if chave == "titulo":
-                    setattr(evento, chave, sanitizar(valor))
-                elif chave in ("descricao", "convidados"):
-                    setattr(evento, chave, sanitizar(valor) if valor else None)
-                else:
-                    setattr(evento, chave, valor)
+            if valor is None:
+                continue
+            if chave == "titulo":
+                setattr(evento, chave, sanitizar(valor))
+            elif chave in ("descricao", "convidados"):
+                setattr(evento, chave, sanitizar(valor) if valor else None)
+            else:
+                setattr(evento, chave, valor)
         db.commit()
         db.refresh(evento)
         return EventoController.buscar_por_id(db, evento_id)
